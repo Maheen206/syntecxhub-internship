@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maheen-Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Smooth scrolling effect when clicking nav links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0%;
+            padding: 0%;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: beige;
+            color: black;
+            font-family: Inter, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 80px;
+            background-color: burlywood;
+            padding: 0 20px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            list-style: none;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: black;
+            font-weight: 500;
+            transition: 0.2s ease;
+        }
+
+        nav ul li a:hover {
+            color: brown;
+            font-size: 1.04rem;
+        }
+
+        .left {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* --- Common Section Styles --- */
+        section {
+            padding: 80px 10%;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: brown;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* --- Hero / First Section --- */
+        .Firstsection {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        .leftsection {
+            width: 55%;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .leftsection div {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-top: 10px;
+        }
+
+        .rightsection {
+            width: 35%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .rightsection img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .italic {
+            color: brown;
+            font-style: italic;
+        }
+
+        /* Learn More Button */
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background-color: brown;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: burlywood;
+            color: black;
+            transform: translateY(-2px);
+        }
+
+        /* --- About Section --- */
+        #about {
+            background-color: #f5eedc;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+        }
+
+        /* --- Qualification Section --- */
+        #qualification {
+            background-color: beige;
+        }
+
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid brown;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: brown;
+            margin-bottom: 5px;
+        }
+
+        /* --- Skills Section --- */
+        #skills {
+            background-color: #f5eedc;
+            text-align: center;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .skill-box {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid burlywood;
+            transition: 0.3s;
+        }
+
+        .skill-box:hover {
+            background: brown;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: burlywood;
+            font-weight: 500;
+        }
+
+        /* ========================================================
+           MOBILE RESPONSIVENESS (Media Query for screens below 768px)
+           ======================================================== */
+        @media (max-width: 768px) {
+            /* Stack navbar layout vertically */
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 10px;
+                gap: 10px;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+                font-size: 0.9rem;
+            }
+
+            /* Change main section layouts from horizontal to vertical stack */
+            .Firstsection {
+                flex-direction: column-reverse; /* Puts image on top, text below on mobile */
+                text-align: center;
+                margin: 20px 0;
+                gap: 30px;
+            }
+
+            .leftsection {
+                width: 100%;
+                font-size: 2rem; /* Shrink text slightly so it fits mobile screens */
+            }
+
+            .leftsection div {
+                font-size: 1.4rem;
+            }
+
+            .rightsection {
+                width: 100%;
+            }
+
+            .rightsection img {
+                width: 60%; /* Make image a bit smaller on mobile views */
+                max-width: 220px;
+            }
+
+            section {
+                padding: 50px 5%; /* Give more breathing room on small screens */
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <div class="left">Maheen'sPortfolio</div>
+            <div class="right">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#qualification">Qualification</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home / Hero Section -->
+        <section id="home" class="Firstsection">
+            <div class="leftsection">
+                Hi, My name is <span class="italic">Maheen</span>
+                <div>I'm a <span class="italic">Computer Science</span> Student</div>
+                <a href="#about" class="btn">Learn More</a>
+            </div>
+            <div class="rightsection">
+                <img src="me.png" alt="profile picture">
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>I am currently a Computer Science student in my <strong>4th semester</strong>, pursuing my Associate Degree Program (ADP CS).</p>
+                <p>Beyond my academic studies, I have a deep passion for continuous self-growth. I absolutely love to read books, explore and learn new digital skills, and constantly find ways of improving myself every day.</p>
+            </div>
+        </section>
+
+        <!-- Qualification Section -->
+        <section id="qualification">
+            <h2 class="section-title">My Qualification</h2>
+            <div class="timeline">
+                <div class="card">
+                    <h3>Bachelors in Computer Science</h3>
+                    <p>Currently enrolled (ADP Program — 4th Semester)</p>
+                </div>
+                <div class="card">
+                    <h3>Intermediate (FSc Pre-Medical)</h3>
+                    <p>Completed my intermediate studies with a focus on medical sciences before transitioning my path to technology.</p>
+                </div>
+                <div class="card">
+                    <h3>Matriculation</h3>
+                    <p>Completed school education with a major focus on Biology.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-container">
+                <div class="skill-box">Shopify Store Creation</div>
+                <div class="skill-box">WordPress Development</div>
+                <div class="skill-box">HTML & CSS</div>
+                <div class="skill-box">JavaScript (Learning)</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 Maheen. All Rights Reserved.</p>
+    </footer>
+</body>
+
+</html>
